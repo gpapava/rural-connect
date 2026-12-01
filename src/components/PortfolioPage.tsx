@@ -11,7 +11,6 @@ import {
   GraduationCap,
   Plus,
   FileDown,
-  Share2,
   Printer,
   Clock,
   CheckCircle,
@@ -391,7 +390,9 @@ export default function PortfolioPage({
                     <span className={getQualStatusClass(qual.status)}>
                       {qual.status === "completed"
                         ? t("qualifications.completed")
-                        : t("qualifications.inProgress")}
+                        : qual.status === "in_progress"
+                          ? t("qualifications.inProgress")
+                          : t("qualifications.notStarted")}
                     </span>
                     <button
                       onClick={() => handleDeleteQualification(qual.id)}
@@ -461,10 +462,6 @@ export default function PortfolioPage({
               <button onClick={() => window.print()} className="btn-secondary w-full">
                 <FileDown className="h-4 w-4" />
                 {t("actions.export")}
-              </button>
-              <button className="btn-secondary w-full">
-                <Share2 className="h-4 w-4" />
-                {t("actions.share")}
               </button>
               <button onClick={() => window.print()} className="btn-secondary w-full">
                 <Printer className="h-4 w-4" />
