@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   User,
@@ -60,6 +61,7 @@ export default function PortfolioPage({
 }: PortfolioPageProps) {
   const t = useTranslations("portfolio");
   const tc = useTranslations("common");
+  const router = useRouter();
 
   const [summary, setSummary] = useState(portfolio?.summary ?? "");
   const [targetSector, setTargetSector] = useState(portfolio?.targetSector ?? "");
@@ -70,6 +72,7 @@ export default function PortfolioPage({
   const [linkedin, setLinkedin] = useState(portfolio?.linkedinUrl ?? "");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   const [qualifications, setQualifications] = useState(portfolio?.qualifications ?? []);
   const [showQualForm, setShowQualForm] = useState(false);
@@ -94,6 +97,7 @@ export default function PortfolioPage({
       setQualifications((prev) => [...prev, data.qualification]);
       setQualForm({ title: "", institution: "", status: "completed", completedAt: "" });
       setShowQualForm(false);
+      router.refresh();
     }
     setSavingQual(false);
   };
@@ -102,14 +106,18 @@ export default function PortfolioPage({
     if (!confirm(t("qualifications.confirmRemove"))) return;
     setDeletingQualId(id);
     const res = await fetch(`/api/portfolio/qualifications/${id}`, { method: "DELETE" });
-    if (res.ok) setQualifications((prev) => prev.filter((q) => q.id !== id));
+    if (res.ok) {
+      setQualifications((prev) => prev.filter((q) => q.id !== id));
+      router.refresh();
+    }
     setDeletingQualId(null);
   };
 
   const handleSave = async () => {
     setSaving(true);
+    setSaveError(false);
     try {
-      await fetch("/api/portfolio", {
+      const res = await fetch("/api/portfolio", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -122,10 +130,16 @@ export default function PortfolioPage({
           linkedinUrl: linkedin,
         }),
       });
+      if (!res.ok) {
+        setSaveError(true);
+        return;
+      }
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
+      // Drop the cached copy of this page, so returning to it shows the saved data
+      router.refresh();
     } catch {
-      // handle error
+      setSaveError(true);
     } finally {
       setSaving(false);
     }
@@ -439,6 +453,11 @@ export default function PortfolioPage({
                   tc("saveChanges")
                 )}
               </button>
+              {saveError && (
+                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                  {tc("somethingWentWrong")}
+                </p>
+              )}
               <button onClick={() => window.print()} className="btn-secondary w-full">
                 <FileDown className="h-4 w-4" />
                 {t("actions.export")}
