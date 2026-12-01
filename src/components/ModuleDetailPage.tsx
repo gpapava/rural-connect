@@ -128,7 +128,7 @@ function MatchingQuestion({
           <div
             key={pair.id}
             className={cn(
-              "flex items-center gap-3 rounded-lg border p-2.5 transition-colors",
+              "flex flex-col gap-2 rounded-lg border p-2.5 transition-colors sm:flex-row sm:items-center sm:gap-3",
               submitted
                 ? isCorrect
                   ? "border-green-300 bg-green-50"
@@ -136,14 +136,14 @@ function MatchingQuestion({
                 : "border-gray-200 bg-white"
             )}
           >
-            <span className="flex-1 text-sm font-medium text-gray-800">{pair.left}</span>
-            <ChevronRight className="h-4 w-4 flex-shrink-0 text-gray-300" />
+            <span className="min-w-0 break-words text-sm font-medium text-gray-800 sm:w-1/3">{pair.left}</span>
+            <ChevronRight className="hidden h-4 w-4 flex-shrink-0 text-gray-300 sm:block" />
             <select
               disabled={submitted}
               value={selected}
               onChange={(e) => onMatch(pair.id, e.target.value)}
               className={cn(
-                "flex-1 rounded-lg border px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#178593]",
+                "w-full min-w-0 rounded-lg border py-1.5 pl-2 pr-8 text-sm sm:flex-1 focus:outline-none focus:ring-2 focus:ring-[#178593]",
                 submitted && isCorrect ? "border-green-300 bg-green-50" :
                 submitted && !isCorrect ? "border-red-300 bg-red-50" :
                 "border-gray-200 bg-white"
