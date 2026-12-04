@@ -111,6 +111,12 @@ export default function LoginForm({ locale }: LoginFormProps) {
           </div>
         </div>
 
+        <div className="text-right">
+          <Link href={`/${locale}/auth/forgot-password`} className="text-sm font-medium text-[#178593] hover:underline">
+            {t("forgotPassword")}
+          </Link>
+        </div>
+
         <button
           type="submit"
           disabled={loading}

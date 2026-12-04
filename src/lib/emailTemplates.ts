@@ -176,3 +176,66 @@ export function counsellorInviteEmail(args: {
   const text = `${t.hi}\n\n${t.p1}\n\n${t.p2}\n${args.inviteUrl}\n\n${t.p3(args.validDays)}\n\n${t.footer}`;
   return { to: args.email, subject: t.subject, html, text };
 }
+
+// ---------------------------------------------------------------- Password reset
+
+const RESET = {
+  en: {
+    subject: "Reset your RURAL-CONNECT password",
+    hi: "Hello",
+    p1: "We received a request to reset the password of your account.",
+    p2: (m: number) => `This link can be used once and expires in ${m} minutes.`,
+    button: "Choose a new password", footer: "If you did not ask for this, you can ignore this email. Your password stays the same.",
+  },
+  el: {
+    subject: "Επαναφορά κωδικού στο RURAL-CONNECT",
+    hi: "Γεια σας",
+    p1: "Λάβαμε αίτημα επαναφοράς του κωδικού του λογαριασμού σας.",
+    p2: (m: number) => `Ο σύνδεσμος χρησιμοποιείται μία φορά και λήγει σε ${m} λεπτά.`,
+    button: "Ορισμός νέου κωδικού", footer: "Αν δεν το ζητήσατε εσείς, αγνοήστε αυτό το email. Ο κωδικός σας παραμένει ίδιος.",
+  },
+  es: {
+    subject: "Restablece tu contraseña de RURAL-CONNECT",
+    hi: "Hola",
+    p1: "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta.",
+    p2: (m: number) => `Este enlace se puede usar una sola vez y caduca en ${m} minutos.`,
+    button: "Elegir nueva contraseña", footer: "Si no lo has solicitado, ignora este correo. Tu contraseña no cambiará.",
+  },
+  it: {
+    subject: "Reimposta la tua password RURAL-CONNECT",
+    hi: "Ciao",
+    p1: "Abbiamo ricevuto una richiesta di reimpostazione della password del tuo account.",
+    p2: (m: number) => `Il link si può usare una sola volta e scade tra ${m} minuti.`,
+    button: "Scegli una nuova password", footer: "Se non l'hai richiesto tu, ignora questa email. La tua password resta invariata.",
+  },
+  tr: {
+    subject: "RURAL-CONNECT şifrenizi sıfırlayın",
+    hi: "Merhaba",
+    p1: "Hesabınızın şifresini sıfırlamak için bir istek aldık.",
+    p2: (m: number) => `Bu bağlantı bir kez kullanılabilir ve ${m} dakika içinde sona erer.`,
+    button: "Yeni şifre belirle", footer: "Bu isteği siz yapmadıysanız bu e-postayı dikkate almayın. Şifreniz değişmez.",
+  },
+  lv: {
+    subject: "Atiestatiet savu RURAL-CONNECT paroli",
+    hi: "Sveiki",
+    p1: "Saņēmām pieprasījumu atiestatīt jūsu konta paroli.",
+    p2: (m: number) => `Šo saiti var izmantot vienu reizi, un tā beidzas pēc ${m} minūtēm.`,
+    button: "Izvēlēties jaunu paroli", footer: "Ja jūs to nepieprasījāt, ignorējiet šo e-pastu. Jūsu parole nemainīsies.",
+  },
+  no: {
+    subject: "Tilbakestill passordet ditt på RURAL-CONNECT",
+    hi: "Hei",
+    p1: "Vi har mottatt en forespørsel om å tilbakestille passordet til kontoen din.",
+    p2: (m: number) => `Lenken kan brukes én gang og utløper om ${m} minutter.`,
+    button: "Velg nytt passord", footer: "Hvis du ikke ba om dette, kan du se bort fra e-posten. Passordet ditt forblir det samme.",
+  },
+} satisfies Record<Lang, unknown>;
+
+export function passwordResetEmail(args: {
+  name: string; email: string; language: string; resetUrl: string; validMinutes: number;
+}): MailMessage {
+  const t = pick(RESET, args.language);
+  const html = layout(`${t.hi} ${esc(args.name)},`, [t.p1, t.p2(args.validMinutes)], { url: args.resetUrl, label: t.button }, t.footer);
+  const text = `${t.hi} ${args.name},\n\n${t.p1}\n${args.resetUrl}\n\n${t.p2(args.validMinutes)}\n\n${t.footer}`;
+  return { to: args.email, subject: t.subject, html, text };
+}

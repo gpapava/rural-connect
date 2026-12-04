@@ -7,6 +7,8 @@ const ROUTES: [RegExp, string][] = [
   [/^\/auth\/login$/, "/auth/login"],
   [/^\/auth\/register$/, "/auth/register"],
   [/^\/auth\/change-password$/, "/auth/change-password"],
+  [/^\/auth\/forgot-password$/, "/auth/forgot-password"],
+  [/^\/auth\/reset-password$/, "/auth/reset-password"],
   [/^\/auth\/invite\/[^/]+$/, "/auth/invite/[id]"], // never store the invite token
   [/^\/dashboard$/, "/dashboard"],
   [/^\/library$/, "/library"],
