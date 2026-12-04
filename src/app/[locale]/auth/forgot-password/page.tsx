@@ -12,7 +12,7 @@ export default function Page({ params: { locale } }: { params: { locale: string 
         </div>
         <ForgotPasswordForm locale={locale} />
       </div>
-      <FundingBanner className="w-full max-w-md" />
+      <FundingBanner variant="stacked" className="w-full max-w-md" />
     </div>
   );
 }

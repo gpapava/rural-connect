@@ -7,12 +7,13 @@ const DISCLAIMER =
  * Erasmus+ / Turkish National Agency co-funding notice (required on every page).
  * - "panel": large, on the dark login/registration side panel (sits on a white card).
  * - "footer": compact, at the bottom of the page content.
+ * - "stacked": like footer, logos above the text, for narrow columns.
  */
 export default function FundingBanner({
   variant = "footer",
   className,
 }: {
-  variant?: "panel" | "footer";
+  variant?: "panel" | "footer" | "stacked";
   className?: string;
 }) {
   if (variant === "panel") {
@@ -29,7 +30,13 @@ export default function FundingBanner({
     );
   }
   return (
-    <footer className={cn("flex flex-col gap-3 border-t border-gray-200 pt-4 md:flex-row md:items-center md:gap-6", className)}>
+    <footer
+      className={cn(
+        "flex flex-col gap-3 border-t border-gray-200 pt-4",
+        variant === "footer" && "md:flex-row md:items-center md:gap-6",
+        className
+      )}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/funding-banner.png"

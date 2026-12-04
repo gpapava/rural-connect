@@ -41,7 +41,7 @@ export default async function InvitePage({ params: { locale, token } }: PageProp
           <h2 className="mb-2 text-lg font-semibold text-gray-900">{t("invalidTitle")}</h2>
           <p className="text-sm text-gray-500">{error}</p>
         </div>
-        <FundingBanner className="w-full max-w-md" />
+        <FundingBanner variant="stacked" className="w-full max-w-md" />
       </div>
     );
   }
@@ -70,7 +70,7 @@ export default async function InvitePage({ params: { locale, token } }: PageProp
         <div className="w-full max-w-md">
           <CounsellorInviteForm token={token} email={invite.email} locale={locale} />
         </div>
-        <FundingBanner className="mt-8 w-full max-w-md lg:hidden" />
+        <FundingBanner variant="stacked" className="mt-8 w-full max-w-md lg:hidden" />
       </div>
     </div>
   );

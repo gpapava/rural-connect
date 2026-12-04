@@ -84,7 +84,7 @@ export default async function LoginPage({ params: { locale } }: LoginPageProps) 
           </div>
           <LoginForm locale={locale} />
         </div>
-        <FundingBanner className="mt-8 w-full max-w-md lg:hidden" />
+        <FundingBanner variant="stacked" className="mt-8 w-full max-w-md lg:hidden" />
       </div>
     </div>
   );

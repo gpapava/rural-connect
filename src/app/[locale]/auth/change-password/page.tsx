@@ -27,7 +27,7 @@ export default async function ChangePasswordPage({
         </div>
         <ChangePasswordForm locale={locale} email={session.user.email} />
       </div>
-      <FundingBanner className="w-full max-w-md" />
+      <FundingBanner variant="stacked" className="w-full max-w-md" />
     </div>
   );
 }
