@@ -10,6 +10,7 @@ interface CertificateViewProps {
   counselorName: string;
   issuedAt: Date;
   locale: string;
+  moduleTitles: string[];
 }
 
 export default function CertificateView({
@@ -17,10 +18,9 @@ export default function CertificateView({
   counselorName,
   issuedAt,
   locale,
+  moduleTitles,
 }: CertificateViewProps) {
   const t = useTranslations("certificate");
-  const tStages = useTranslations("stages");
-  const stageNames = [1, 2, 3, 4, 5].map((n) => tStages(`names.${n}`));
   const handlePrint = () => window.print();
 
   const formatted = new Date(issuedAt).toLocaleDateString(
@@ -72,7 +72,7 @@ export default function CertificateView({
             neetName={neetName}
             counselorName={counselorName}
             formatted={formatted}
-            stageNames={stageNames}
+            moduleTitles={moduleTitles}
             t={t}
           />
         </div>
@@ -85,13 +85,13 @@ function CertificatePaper({
   neetName,
   counselorName,
   formatted,
-  stageNames,
+  moduleTitles,
   t,
 }: {
   neetName: string;
   counselorName: string;
   formatted: string;
-  stageNames: string[];
+  moduleTitles: string[];
   t: ReturnType<typeof useTranslations>;
 }) {
   return (
@@ -242,15 +242,21 @@ function CertificatePaper({
           })}
         </div>
 
-        {/* 5 stages strip */}
-        <div style={{ display: "flex", gap: "6px", marginBottom: "20px", flexWrap: "wrap", justifyContent: "center" }}>
-          {stageNames.map((name, i) => (
+        {/* Learning modules */}
+        <div style={{
+          fontSize: "10px", letterSpacing: "2px", color: "#64748b",
+          textTransform: "uppercase", fontFamily: "sans-serif", marginBottom: "8px",
+        }}>
+          {t("modulesHeading")}
+        </div>
+        <div style={{ display: "flex", gap: "6px", marginBottom: "20px", flexWrap: "wrap", justifyContent: "center", maxWidth: "720px" }}>
+          {moduleTitles.map((name, i) => (
             <div key={i} style={{
               background: "#f0f9ff",
               border: "1px solid #bae6fd",
               borderRadius: "20px",
               padding: "3px 10px",
-              fontSize: "9px",
+              fontSize: "11px",
               color: "#0369a1",
               fontFamily: "sans-serif",
               display: "flex", alignItems: "center", gap: "4px",

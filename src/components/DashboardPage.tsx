@@ -374,27 +374,39 @@ export default function DashboardPage({ data, locale }: DashboardPageProps) {
           </div>
         </Link>
 
-        {/* Portfolio */}
-        <Link
-          href={`/${locale}/portfolio`}
-          className="group flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 hover:border-purple-100 hover:shadow-sm transition-all"
-        >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50">
-            <FolderOpen className="h-5 w-5 text-purple-600" />
+        {/* Portfolio — filled in by NEET users only */}
+        {isCounselor ? (
+          <div className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-gray-50 p-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100">
+              <FolderOpen className="h-5 w-5 text-gray-400" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-gray-400">{t("tiles.myProfile")}</p>
+              <p className="text-xs text-gray-400">{t("tiles.profileNeetOnly")}</p>
+            </div>
           </div>
-          <div>
-            <p className="text-sm font-semibold text-gray-900">{t("tiles.myProfile")}</p>
-            <p className={cn("text-xs", portfolioComplete ? "text-[#2f9e77]" : "text-orange-500")}>
-              {portfolioComplete ? t("tiles.profileComplete") : t("tiles.profileNeedsUpdating")}
-            </p>
-          </div>
-          <div className={cn(
-            "rounded-full px-2 py-0.5 text-center text-[10px] font-semibold w-fit",
-            portfolioComplete ? "bg-green-50 text-[#2f9e77]" : "bg-orange-50 text-orange-600"
-          )}>
-            {portfolioComplete ? t("tiles.done") : t("tiles.todo")}
-          </div>
-        </Link>
+        ) : (
+          <Link
+            href={`/${locale}/portfolio`}
+            className="group flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 hover:border-purple-100 hover:shadow-sm transition-all"
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50">
+              <FolderOpen className="h-5 w-5 text-purple-600" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-gray-900">{t("tiles.myProfile")}</p>
+              <p className={cn("text-xs", portfolioComplete ? "text-[#2f9e77]" : "text-orange-500")}>
+                {portfolioComplete ? t("tiles.profileComplete") : t("tiles.profileNeedsUpdating")}
+              </p>
+            </div>
+            <div className={cn(
+              "rounded-full px-2 py-0.5 text-center text-[10px] font-semibold w-fit",
+              portfolioComplete ? "bg-green-50 text-[#2f9e77]" : "bg-orange-50 text-orange-600"
+            )}>
+              {portfolioComplete ? t("tiles.done") : t("tiles.todo")}
+            </div>
+          </Link>
+        )}
 
         {/* Jobs */}
         <Link

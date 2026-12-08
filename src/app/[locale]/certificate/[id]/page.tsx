@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { resolveModuleLanguage } from "@/lib/modules";
 import CertificateView from "@/components/CertificateView";
 
 interface PageProps {
@@ -26,6 +27,12 @@ export default async function CertificatePage({ params: { locale, id } }: PagePr
     redirect(`/${locale}/dashboard`);
   }
 
+  const modules = await prisma.module.findMany({
+    where: { language: await resolveModuleLanguage(locale) },
+    orderBy: { order: "asc" },
+    select: { title: true },
+  });
+
   return (
     <CertificateView
       id={cert.id}
@@ -33,6 +40,8 @@ export default async function CertificatePage({ params: { locale, id } }: PagePr
       counselorName={cert.counselor.name}
       issuedAt={cert.issuedAt}
       locale={locale}
+      // Titles carry an "N. " prefix; the certificate numbers them itself
+      moduleTitles={modules.map((m) => m.title.replace(/^\d+\.\s*/, ""))}
     />
   );
 }
