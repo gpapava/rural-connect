@@ -248,6 +248,28 @@
     "waitingAccept": "Gaida sesijas pieņemšanu",
     "currentSession": "Pašreizējā sesija",
     "noMessagesInSession": "Šajā sesijā nav ziņu",
+    "students": {
+      "title": "Mani audzēkņi",
+      "search": "Meklēt audzēkņus…",
+      "colStudent": "Audzēknis",
+      "colModules": "Moduļi",
+      "colPortfolio": "Portfolio",
+      "colStage": "Konsultācijas",
+      "colLastActive": "Pēdējā aktivitāte",
+      "portfolio": {
+        "complete": "Pabeigts",
+        "started": "Iesākts",
+        "none": "Nav sākts"
+      },
+      "stageOf": "{number}. posms no 5",
+      "allStagesDone": "Visi posmi pabeigti",
+      "notStarted": "Nav sākts",
+      "certificate": "Sertifikāts izsniegts",
+      "never": "Nekad",
+      "viewing": "Skatāt",
+      "open": "Atvērt",
+      "noMatch": "Neviens audzēknis neatbilst meklēšanai."
+    },
     "noPairTitle": "Nav aktīvas sesijas",
     "noPairBody": "Jums nav aktīvu vai gaidāmu konsultāciju sesiju. Sazinieties ar savu konsultantu, lai ieplānotu vienu.",
     "chat": {

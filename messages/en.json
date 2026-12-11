@@ -248,6 +248,28 @@
     "waitingAccept": "Waiting for session to be accepted",
     "currentSession": "Current Session",
     "noMessagesInSession": "No messages in this session",
+    "students": {
+      "title": "My students",
+      "search": "Search students…",
+      "colStudent": "Student",
+      "colModules": "Modules",
+      "colPortfolio": "Portfolio",
+      "colStage": "Counselling",
+      "colLastActive": "Last active",
+      "portfolio": {
+        "complete": "Completed",
+        "started": "Started",
+        "none": "Not started"
+      },
+      "stageOf": "Stage {number} of 5",
+      "allStagesDone": "All stages done",
+      "notStarted": "Not started",
+      "certificate": "Certificate issued",
+      "never": "Never",
+      "viewing": "Viewing",
+      "open": "Open",
+      "noMatch": "No students match your search."
+    },
     "noPairTitle": "No Active Session",
     "noPairBody": "You don't have any active or upcoming counseling sessions. Contact your counselor to schedule one.",
     "chat": {

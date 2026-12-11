@@ -3,27 +3,42 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getOrCreateStages } from "@/lib/stages";
 import CounselingPage from "@/components/CounselingPage";
+import MyStudentsPanel from "@/components/MyStudentsPanel";
+import { getMyStudents, type StudentRow } from "@/lib/myStudents";
 
 interface PageProps {
   params: { locale: string };
+  searchParams: { student?: string };
 }
 
-export default async function Counseling({ params: { locale } }: PageProps) {
+export default async function Counseling({ params: { locale }, searchParams }: PageProps) {
   const session = await auth();
   if (!session) redirect(`/${locale}/auth/login`);
 
-  // Find the most recent counseling pair for this user
-  const anySession = await prisma.counselingSession.findFirst({
-    where: {
-      OR: [{ neetUserId: session.user.id }, { counselorId: session.user.id }],
-    },
-    select: { neetUserId: true, counselorId: true },
-    orderBy: { createdAt: "desc" },
-  });
+  const isCounselor = session.user.role === "COUNSELOR";
+  // Counsellors work with many NEETs: list them all and let ?student=<id> pick whose journey to show.
+  const students: StudentRow[] = isCounselor ? await getMyStudents(session.user.id) : [];
+  const requested = isCounselor && students.some((s) => s.id === searchParams.student) ? searchParams.student : undefined;
+
+  // The requested student, otherwise the most recent counseling pair for this user
+  const anySession = requested
+    ? { neetUserId: requested, counselorId: session.user.id }
+    : await prisma.counselingSession.findFirst({
+        where: {
+          OR: [{ neetUserId: session.user.id }, { counselorId: session.user.id }],
+        },
+        select: { neetUserId: true, counselorId: true },
+        orderBy: { createdAt: "desc" },
+      });
+
+  const panel = students.length > 0 && (
+    <MyStudentsPanel students={students} selectedId={anySession?.neetUserId ?? null} locale={locale} />
+  );
 
   if (!anySession) {
     return (
       <CounselingPage
+        key="none"
         stages={[]}
         neetUser={null}
         counselor={null}
@@ -76,13 +91,17 @@ export default async function Counseling({ params: { locale } }: PageProps) {
   }));
 
   return (
-    <CounselingPage
-      stages={stages}
-      neetUser={neetUser}
-      counselor={counselor}
-      currentUser={session.user}
-      locale={locale}
-      certificate={certificate}
-    />
+    <>
+      {panel}
+      <CounselingPage
+        key={neetUserId}
+        stages={stages}
+        neetUser={neetUser}
+        counselor={counselor}
+        currentUser={session.user}
+        locale={locale}
+        certificate={certificate}
+      />
+    </>
   );
 }

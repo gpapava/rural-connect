@@ -248,6 +248,28 @@
     "waitingAccept": "Esperando a que se acepte la sesión",
     "currentSession": "Sesión Actual",
     "noMessagesInSession": "No hay mensajes en esta sesión",
+    "students": {
+      "title": "Mis estudiantes",
+      "search": "Buscar estudiantes…",
+      "colStudent": "Estudiante",
+      "colModules": "Módulos",
+      "colPortfolio": "Portafolio",
+      "colStage": "Orientación",
+      "colLastActive": "Última actividad",
+      "portfolio": {
+        "complete": "Completado",
+        "started": "Iniciado",
+        "none": "Sin iniciar"
+      },
+      "stageOf": "Etapa {number} de 5",
+      "allStagesDone": "Todas las etapas completadas",
+      "notStarted": "Sin iniciar",
+      "certificate": "Certificado emitido",
+      "never": "Nunca",
+      "viewing": "Viendo",
+      "open": "Abrir",
+      "noMatch": "Ningún estudiante coincide con la búsqueda."
+    },
     "noPairTitle": "Sin Sesión Activa",
     "noPairBody": "No tienes ninguna sesión de orientación activa o próxima. Contacta con tu orientador para programar una.",
     "chat": {

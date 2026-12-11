@@ -248,6 +248,28 @@
     "waitingAccept": "Venter på at økten skal godtas",
     "currentSession": "Nåværende økt",
     "noMessagesInSession": "Ingen meldinger i denne økten",
+    "students": {
+      "title": "Mine elever",
+      "search": "Søk etter elever…",
+      "colStudent": "Elev",
+      "colModules": "Moduler",
+      "colPortfolio": "Portefølje",
+      "colStage": "Veiledning",
+      "colLastActive": "Sist aktiv",
+      "portfolio": {
+        "complete": "Fullført",
+        "started": "Påbegynt",
+        "none": "Ikke startet"
+      },
+      "stageOf": "Trinn {number} av 5",
+      "allStagesDone": "Alle trinn fullført",
+      "notStarted": "Ikke startet",
+      "certificate": "Sertifikat utstedt",
+      "never": "Aldri",
+      "viewing": "Viser",
+      "open": "Åpne",
+      "noMatch": "Ingen elever samsvarer med søket."
+    },
     "noPairTitle": "Ingen aktiv økt",
     "noPairBody": "Du har ingen aktive eller kommende veiledningsøkter. Kontakt veilederen din for å planlegge en.",
     "chat": {

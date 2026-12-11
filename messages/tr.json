@@ -248,6 +248,28 @@
     "waitingAccept": "Oturumun kabul edilmesi bekleniyor",
     "currentSession": "Mevcut Oturum",
     "noMessagesInSession": "Bu oturumda mesaj yok",
+    "students": {
+      "title": "Öğrencilerim",
+      "search": "Öğrenci ara…",
+      "colStudent": "Öğrenci",
+      "colModules": "Modüller",
+      "colPortfolio": "Portfolyo",
+      "colStage": "Danışmanlık",
+      "colLastActive": "Son etkinlik",
+      "portfolio": {
+        "complete": "Tamamlandı",
+        "started": "Başlandı",
+        "none": "Başlanmadı"
+      },
+      "stageOf": "Aşama {number} / 5",
+      "allStagesDone": "Tüm aşamalar tamamlandı",
+      "notStarted": "Başlanmadı",
+      "certificate": "Sertifika verildi",
+      "never": "Hiç",
+      "viewing": "Görüntüleniyor",
+      "open": "Aç",
+      "noMatch": "Aramanızla eşleşen öğrenci yok."
+    },
     "noPairTitle": "Aktif Oturum Yok",
     "noPairBody": "Aktif veya yaklaşan bir danışmanlık oturumunuz yok. Bir oturum planlamak için danışmanınızla iletişime geçin.",
     "chat": {
